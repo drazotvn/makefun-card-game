@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigilfall — Duel of Four Suits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- The felt table and its glowing sigil ring -->
+  <div id="table">
+    <div id="ring"></div>
+    <div id="ring-inner"></div>
+    <div id="played-zone"></div>
+    <div id="fx-layer"></div>
+  </div>
+
+  <!-- Keeper (top) -->
+  <section id="foe-zone" class="duelist foe">
+    <div class="portrait" id="foe-portrait"><span class="portrait-glyph" id="foe-glyph">▲</span></div>
+    <div class="duelist-info">
+      <div class="duelist-name" id="foe-name">Keeper of Embers</div>
+      <div class="hpbar"><div class="hpfill foe-fill" id="foe-hpfill"></div><span class="hptext" id="foe-hptext">24 / 24</span></div>
+      <div class="status-row" id="foe-status"></div>
+    </div>
+    <div id="foe-hand" aria-label="Keeper hand"></div>
+    <div class="deck-pile" id="foe-deck"><span class="deck-count" id="foe-deck-count">15</span><span class="deck-label">deck</span></div>
+  </section>
+
+  <!-- Intent banner: the Keeper's promised next turn -->
+  <div id="intent">
+    <span id="intent-label">INTENT</span>
+    <span id="intent-line">…</span>
+    <span id="intent-hint"></span>
+  </div>
+
+  <!-- Middle strip: duel / round / score / log -->
+  <div id="midbar">
+    <span id="duel-label">Duel I of III</span>
+    <span id="round-label">Round 1</span>
+    <span id="score-label">Score 0</span>
+    <span id="log-line"></span>
+  </div>
+
+  <!-- Player (bottom) -->
+  <section id="player-zone" class="duelist player">
+    <div class="portrait player-portrait"><span class="portrait-glyph">✦</span></div>
+    <div class="duelist-info">
+      <div class="duelist-name">You · the Challenger</div>
+      <div class="hpbar"><div class="hpfill player-fill" id="player-hpfill"></div><span class="hptext" id="player-hptext">38 / 38</span></div>
+      <div class="status-row" id="player-status"></div>
+      <div id="energy-row" aria-label="Energy"></div>
+    </div>
+    <div id="player-hand" aria-label="Your hand"></div>
+    <div class="deck-pile" id="player-deck"><span class="deck-count" id="player-deck-count">21</span><span class="deck-label">deck</span></div>
+    <button id="end-turn" type="button">End Turn ⏎</button>
+  </section>
+
+  <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-sub"></div></div>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-suits"><span class="ts ember">▲</span><span class="ts tide">●</span><span class="ts thorn">◆</span><span class="ts star">★</span></div>
+    <h1 id="game-title">SIGILFALL</h1>
+    <p id="game-subtitle">Duel of Four Suits — out-read three Keepers</p>
+    <div id="title-cards"></div>
+    <button id="start-btn" type="button">▶ &nbsp;Begin the Gauntlet</button>
+    <div id="howto">
+      <p><b>Read her intent.</b> The Keeper promises her next turn face-up — shield the heavy hit, burst her before she mends.</p>
+      <p><b>Resonate.</b> The 2nd card of a suit in one turn gains <b class="gold">+3 power</b>. Sequence is everything.</p>
+      <p><b>Survive three duels.</b> Health carries over (+14 mend between). Poison ignores shield. Keys <b>1–7</b> play · <b>Enter</b> ends turn · <b>R</b> restart · <b>M</b> mute · <b>H</b> help.</p>
+    </div>
+  </section>
+
+  <!-- Win / lose / between screens share this shell -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-glyph">★</div>
+    <h1 id="end-title">Victory</h1>
+    <p id="end-sub"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button">↻ &nbsp;Play Again</button>
+    <p class="end-keys">Enter / Space — continue &nbsp;·&nbsp; R — restart</p>
+  </section>
+
+  <section id="help-screen" class="screen hidden">
+    <h2>How Sigilfall works</h2>
+    <div class="help-cols">
+      <div>
+        <h3>Your turn</h3>
+        <p>Energy refills each turn (3, growing to 6) and you draw 1 card. Click a card — or press 1–7 — to play it. Unspent energy is lost, so spend it all.</p>
+        <h3>Resonance</h3>
+        <p>The second card of the same suit in one turn gets <b class="gold">+3</b> to its first number. A cheap Spark Jab before Pyre Lance turns 9 into 12.</p>
+        <h3>Shield &amp; poison</h3>
+        <p>Shield absorbs damage and stays until spent (cap 24). Poison ticks at the start of the victim's turn, ignores shield, then fades by 1.</p>
+      </div>
+      <div>
+        <h3>Her intent</h3>
+        <p>The banner shows exactly what the Keeper will play next turn, totals included. She keeps her word — plan the counter, not a guess.</p>
+        <h3>The four suits</h3>
+        <p><span class="suit-word ember">▲ Ember</span> damage · <span class="suit-word tide">● Tide</span> mend &amp; draw<br>
+        <span class="suit-word thorn">◆ Thorn</span> poison &amp; guard · <span class="suit-word star">★ Star</span> energy &amp; burst</p>
+        <h3>The gauntlet</h3>
+        <p>Three Keepers, one health bar (+14 mend between duels). Score pays for damage, resonance, speed and leftover health.</p>
+      </div>
+    </div>
+    <button id="help-close" type="button">Back to the table (H)</button>
+  </section>
+
+  <div id="corner-keys">1–7 play · Enter end turn · R restart · M mute · H help</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
